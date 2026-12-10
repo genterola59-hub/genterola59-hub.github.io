@@ -96,7 +96,7 @@ export default function Nav() {
               </motion.span>
             </AnimatePresence>
           </button>
-          <a href="#contact" className="hidden min-h-10 items-center rounded-full bg-ink px-5 text-sm font-medium text-bg sm:inline-flex">
+          <a href="#contact" data-track="hire-me-nav" data-track-title="Hire me (menu)" className="hidden min-h-10 items-center rounded-full bg-ink px-5 text-sm font-medium text-bg sm:inline-flex">
             Hire me
           </a>
           <button

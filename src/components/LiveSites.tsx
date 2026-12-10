@@ -21,6 +21,8 @@ export default function LiveSites() {
                   target="_blank"
                   rel="noopener"
                   aria-label={`Visit ${s.client} live website (opens in a new tab)`}
+                  data-track={`live-site-${s.domain}`}
+                  data-track-title={`Live site: ${s.client}`}
                   className="group flex h-full flex-col"
                 >
                   {/* Browser frame */}

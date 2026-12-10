@@ -1,6 +1,6 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, Briefcase, Copy, Mail, MapPin, Megaphone, MessageCircle, Palette, Quote, Workflow as WorkflowIcon } from "lucide-react";
+import { ArrowUpRight, Briefcase, Copy, Eye, Mail, MapPin, Megaphone, MessageCircle, Palette, Quote, Workflow as WorkflowIcon } from "lucide-react";
 import { BRANDS, CONTACT, JOBS, m, QUOTES, SERVICES, STACK } from "../data";
 import { EASE, GlowCard, Kicker, Reveal, SectionHead } from "./ui";
 
@@ -317,11 +317,37 @@ export function Contact() {
   );
 }
 
+/** Public total-visits counter from GoatCounter. Stays hidden until a real number arrives. */
+function VisitCounter() {
+  const [count, setCount] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("https://isaganig.goatcounter.com/counter/TOTAL.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d && d.count) setCount(String(d.count).trim());
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (!count) return null;
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 font-mono text-xs text-mute" title="Total visits, counted without cookies">
+      <span className="blink h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true" />
+      <Eye size={13} aria-hidden="true" />
+      {count} visits
+    </span>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="border-t border-line px-4 py-10 sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-faint">
         <span>© 2019 Isagani Genterola. All rights reserved.</span>
+        <VisitCounter />
         <span className="font-mono text-xs">GHL Specialist · Digital Marketing · Executive Assistant</span>
       </div>
     </footer>
