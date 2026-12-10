@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Check, MailCheck, Star } from "lucide-react";
 import { m, STATS } from "../data";
 import { ButtonLink, Counter, EASE } from "./ui";
@@ -40,6 +40,44 @@ function ToolChip({ name, logo, bg, fill, size = "h-6 w-6" }: { name: string; lo
     >
       <img src={logo} alt={name} width={48} height={48} className={fill ? "h-full w-full object-cover" : `${size} object-contain`} />
     </span>
+  );
+}
+
+/** Words that roll through the end of the headline: "...keep your business ___." */
+const ROTATING = ["moving.", "organized.", "growing.", "scaling.", "running."];
+
+function RotatingWord() {
+  const [i, setI] = useState(0);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (reduce) return;
+    const id = setInterval(() => setI((n) => (n + 1) % ROTATING.length), 2400);
+    return () => clearInterval(id);
+  }, [reduce]);
+
+  return (
+    <>
+      <span className="sr-only">{ROTATING[0]}</span>
+      {/* Every word sits invisibly in the same cell so the slot is always as wide as the longest one (no layout jump). */}
+      <span aria-hidden="true" className="relative -my-[0.15em] inline-grid overflow-hidden py-[0.15em] pr-[0.08em] align-bottom">
+        {ROTATING.map((w) => (
+          <span key={w} className="invisible col-start-1 row-start-1">{w}</span>
+        ))}
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={ROTATING[i]}
+            className="col-start-1 row-start-1"
+            initial={{ y: "110%", opacity: 0, filter: "blur(6px)" }}
+            animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
+            exit={{ y: "-110%", opacity: 0, filter: "blur(6px)" }}
+            transition={{ duration: 0.6, ease: EASE }}
+          >
+            {ROTATING[i]}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </>
   );
 }
 
@@ -88,7 +126,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ duration: 0.9, ease: EASE, delay: 0.15 + HEADLINE.length * 0.045 }}
             >
-              moving.
+              <RotatingWord />
             </motion.span>
           </h1>
 
