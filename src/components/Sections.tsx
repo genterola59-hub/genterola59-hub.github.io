@@ -165,7 +165,7 @@ export function Feedback() {
         <SectionHead kicker="Client feedback" title={<>What clients <span className="em text-accent-ink">said.</span></>} />
         <div className="grid gap-4 md:grid-cols-2">
           {QUOTES.map((q, i) => (
-            <Reveal key={q.who} delay={i * 0.1} className="h-full">
+            <Reveal key={q.who} delay={i * 0.1} className={`h-full ${QUOTES.length % 2 === 1 && i === QUOTES.length - 1 ? "md:col-span-2" : ""}`}>
               <GlowCard className="h-full" faceClass="flex flex-col p-8 sm:p-10">
                 <Quote size={32} className="text-accent-ink" aria-hidden="true" />
                 <blockquote className="mt-6 mb-10 text-2xl leading-snug font-medium tracking-[-0.02em] sm:text-[28px]">“{q.q}”</blockquote>

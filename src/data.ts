@@ -284,6 +284,7 @@ export const JOBS: { when: string; role: string; org: string; points: string[] }
 export const QUOTES = [
   { q: "He is very responsive and that's very important. He helped me over the weekend with the presentation.", who: "Ascend Crew", role: "Founder, about my work as Executive Assistant" },
   { q: "This looks amazing. I think all are great. I like all of them!", who: "Efrain Valdez", role: "eBay store owner, about the jersey product mockups" },
+  { q: "eBay work looks great! Kudos to you, Issa.", who: "Melissa", role: "CEO, Ascend Crew, sharing client feedback on the eBay store work" },
 ];
 
 export const CONTACT = {
