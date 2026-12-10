@@ -265,7 +265,7 @@ export const SERVICES = [
 
 export const STACK: [string, string[]][] = [
   ["CRM & funnels", ["GoHighLevel", "HubSpot", "Salesforce", "Zoho CRM"]],
-  ["AI & automation", ["n8n", "ChatGPT", "Claude", "Gemini", "Copilot", "MailMeteor"]],
+  ["AI & automation", ["n8n", "ChatGPT", "Claude", "Gemini", "Copilot", "Higgsfield", "ElevenLabs", "Groq", "MailMeteor"]],
   ["Social & content", ["Meta Business Suite", "Hootsuite", "Buffer", "Later", "Sprout Social"]],
   ["Design & video", ["Canva", "Figma", "Photoshop", "Illustrator", "CapCut"]],
   ["Productivity", ["Google Workspace", "Microsoft Office", "Notion", "Trello", "Asana", "ClickUp", "Monday.com"]],

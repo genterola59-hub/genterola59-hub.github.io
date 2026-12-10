@@ -12,6 +12,32 @@ const FLOATS = [
   { icon: Star, tone: "bg-warn", title: "“Looks amazing”", sub: "Efrain Valdez, eBay store owner", pos: "left-[6%] bottom-[-5%]", delay: 1.3 },
 ];
 
+/** Major tools that orbit the portrait. `c` is the tool's brand colour for the little tile. */
+const TOOLS = [
+  { name: "GoHighLevel", short: "GHL", c: "#188BF6", pos: "right-[-5%] top-[-3%]", delay: 1.45, dur: 6 },
+  { name: "n8n", short: "n8n", c: "#EA4B71", pos: "right-[-11%] top-[25%]", delay: 1.55, dur: 5.2 },
+  { name: "Claude", short: "C", c: "#D97757", pos: "right-[-9%] bottom-[24%]", delay: 1.65, dur: 6.4 },
+  { name: "Higgsfield", short: "H", c: "#0B0B0C", pos: "right-[8%] bottom-[-4%]", delay: 1.75, dur: 5.6 },
+  { name: "ElevenLabs", short: "11", c: "#000000", pos: "left-[-12%] top-[36%]", delay: 1.85, dur: 5.8 },
+  { name: "Groq", short: "G", c: "#F55036", pos: "left-[16%] top-[-4%]", delay: 1.95, dur: 6.2 },
+  { name: "Canva", short: "Ca", c: "#7D2AE8", pos: "left-[-9%] bottom-[20%]", delay: 2.05, dur: 5.4 },
+];
+
+function ToolChip({ name, short, c }: { name: string; short: string; c: string }) {
+  return (
+    <span className="flex items-center gap-2 rounded-full border border-line bg-surface/90 py-1.5 pr-3.5 pl-1.5 shadow-[var(--shadow)] backdrop-blur-xl">
+      <span
+        className="grid h-6 min-w-6 place-items-center rounded-full px-1 font-mono text-[10px] font-semibold text-white ring-1 ring-white/15"
+        style={{ background: c }}
+        aria-hidden="true"
+      >
+        {short}
+      </span>
+      <span className="text-xs font-semibold whitespace-nowrap">{name}</span>
+    </span>
+  );
+}
+
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -94,8 +120,8 @@ export default function Hero() {
             <motion.img
               src={m("portrait")}
               alt="Isagani Genterola"
-              width={900}
-              height={720}
+              width={960}
+              height={1192}
               style={{ y: imgY, scale: imgScale }}
               className="aspect-[4/5] w-full object-cover object-[50%_25%]"
             />
@@ -125,8 +151,44 @@ export default function Hero() {
               </motion.div>
             </motion.div>
           ))}
+
+          {/* Major tools floating around the photo (tablet and up) */}
+          <ul aria-label="Main tools I use" className="contents">
+            {TOOLS.map(({ name, short, c, pos, delay, dur }, i) => (
+              <motion.li
+                key={name}
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20, delay }}
+                className={`absolute hidden sm:block ${pos}`}
+              >
+                <motion.div
+                  animate={{ y: [0, i % 2 ? 7 : -7, 0], rotate: [0, i % 2 ? 1.5 : -1.5, 0] }}
+                  transition={{ duration: dur, repeat: Infinity, ease: "easeInOut" }}
+                  whileHover={{ scale: 1.08 }}
+                >
+                  <ToolChip name={name} short={short} c={c} />
+                </motion.div>
+              </motion.li>
+            ))}
+          </ul>
         </motion.div>
       </div>
+
+      {/* Phones: the same tools as a tidy row under the photo */}
+      <motion.ul
+        aria-label="Main tools I use"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: EASE, delay: 1.4 }}
+        className="mx-auto mt-14 flex max-w-md flex-wrap justify-center gap-2 sm:hidden"
+      >
+        {TOOLS.map(({ name, short, c }) => (
+          <li key={name}>
+            <ToolChip name={name} short={short} c={c} />
+          </li>
+        ))}
+      </motion.ul>
 
       <motion.dl
         initial={{ opacity: 0, y: 20 }}
