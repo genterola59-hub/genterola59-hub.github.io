@@ -3,6 +3,13 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Check, MailCheck, Star } from "lucide-react";
 import { m, STATS } from "../data";
 import { ButtonLink, Counter, EASE } from "./ui";
+import ghlLogo from "../assets/logos/gohighlevel.png";
+import n8nLogo from "../assets/logos/n8n.svg";
+import claudeLogo from "../assets/logos/claude.svg";
+import higgsLogo from "../assets/logos/higgsfield.png";
+import elevenLogo from "../assets/logos/elevenlabs.png";
+import groqLogo from "../assets/logos/groq.svg";
+import canvaLogo from "../assets/logos/canva.svg";
 
 const HEADLINE = ["I", "build", "the", "funnels,", "workflows", "and", "content", "that", "keep", "your", "business"];
 
@@ -12,28 +19,26 @@ const FLOATS = [
   { icon: Star, tone: "bg-warn", title: "“Looks amazing”", sub: "Efrain Valdez, eBay store owner", pos: "left-[6%] bottom-[-5%]", delay: 1.3 },
 ];
 
-/** Major tools that orbit the portrait. `c` is the tool's brand colour for the little tile. */
+/** Major tools that orbit the portrait, shown as their official logos.
+ *  `bg` is the tile behind the logo; `fill` means the logo image is already a full square app icon. */
 const TOOLS = [
-  { name: "GoHighLevel", short: "GHL", c: "#188BF6", pos: "right-[-5%] top-[-3%]", delay: 1.45, dur: 6 },
-  { name: "n8n", short: "n8n", c: "#EA4B71", pos: "right-[-11%] top-[25%]", delay: 1.55, dur: 5.2 },
-  { name: "Claude", short: "C", c: "#D97757", pos: "right-[-9%] bottom-[24%]", delay: 1.65, dur: 6.4 },
-  { name: "Higgsfield", short: "H", c: "#0B0B0C", pos: "right-[8%] bottom-[-4%]", delay: 1.75, dur: 5.6 },
-  { name: "ElevenLabs", short: "11", c: "#000000", pos: "left-[-12%] top-[36%]", delay: 1.85, dur: 5.8 },
-  { name: "Groq", short: "G", c: "#F55036", pos: "left-[16%] top-[-4%]", delay: 1.95, dur: 6.2 },
-  { name: "Canva", short: "Ca", c: "#7D2AE8", pos: "left-[-9%] bottom-[20%]", delay: 2.05, dur: 5.4 },
+  { name: "GoHighLevel", logo: ghlLogo, bg: "#0B1A33", fill: true, pos: "right-[-5%] top-[-3%]", delay: 1.45, dur: 6 },
+  { name: "n8n", logo: n8nLogo, bg: "#FFFFFF", size: "h-8 w-8", pos: "right-[-11%] top-[25%]", delay: 1.55, dur: 5.2 },
+  { name: "Claude", logo: claudeLogo, bg: "#F0EEE6", size: "h-7 w-7", pos: "right-[-9%] bottom-[24%]", delay: 1.65, dur: 6.4 },
+  { name: "Higgsfield", logo: higgsLogo, bg: "#D4FF00", fill: true, pos: "right-[8%] bottom-[-4%]", delay: 1.75, dur: 5.6 },
+  { name: "ElevenLabs", logo: elevenLogo, bg: "#FFFFFF", fill: true, pos: "left-[-12%] top-[36%]", delay: 1.85, dur: 5.8 },
+  { name: "Groq", logo: groqLogo, bg: "#F43E01", fill: true, pos: "left-[16%] top-[-4%]", delay: 1.95, dur: 6.2 },
+  { name: "Canva", logo: canvaLogo, bg: "#FFFFFF", size: "h-10 w-10", pos: "left-[-9%] bottom-[20%]", delay: 2.05, dur: 5.4 },
 ];
 
-function ToolChip({ name, short, c }: { name: string; short: string; c: string }) {
+function ToolChip({ name, logo, bg, fill, size = "h-6 w-6" }: { name: string; logo: string; bg: string; fill?: boolean; size?: string }) {
   return (
-    <span className="flex items-center gap-2 rounded-full border border-line bg-surface/90 py-1.5 pr-3.5 pl-1.5 shadow-[var(--shadow)] backdrop-blur-xl">
-      <span
-        className="grid h-6 min-w-6 place-items-center rounded-full px-1 font-mono text-[10px] font-semibold text-white ring-1 ring-white/15"
-        style={{ background: c }}
-        aria-hidden="true"
-      >
-        {short}
-      </span>
-      <span className="text-xs font-semibold whitespace-nowrap">{name}</span>
+    <span
+      title={name}
+      className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl sm:h-12 sm:w-12 sm:rounded-2xl border border-line shadow-[var(--shadow)] ring-1 ring-white/10"
+      style={{ background: bg }}
+    >
+      <img src={logo} alt={name} width={48} height={48} className={fill ? "h-full w-full object-cover" : `${size} object-contain`} />
     </span>
   );
 }
@@ -154,7 +159,7 @@ export default function Hero() {
 
           {/* Major tools floating around the photo (tablet and up) */}
           <ul aria-label="Main tools I use" className="contents">
-            {TOOLS.map(({ name, short, c, pos, delay, dur }, i) => (
+            {TOOLS.map(({ name, logo, bg, fill, size, pos, delay, dur }, i) => (
               <motion.li
                 key={name}
                 initial={{ opacity: 0, scale: 0.6 }}
@@ -167,7 +172,7 @@ export default function Hero() {
                   transition={{ duration: dur, repeat: Infinity, ease: "easeInOut" }}
                   whileHover={{ scale: 1.08 }}
                 >
-                  <ToolChip name={name} short={short} c={c} />
+                  <ToolChip name={name} logo={logo} bg={bg} fill={fill} size={size} />
                 </motion.div>
               </motion.li>
             ))}
@@ -183,9 +188,9 @@ export default function Hero() {
         transition={{ duration: 0.7, ease: EASE, delay: 1.4 }}
         className="mx-auto mt-14 flex max-w-md flex-wrap justify-center gap-2 sm:hidden"
       >
-        {TOOLS.map(({ name, short, c }) => (
+        {TOOLS.map(({ name, logo, bg, fill, size }) => (
           <li key={name}>
-            <ToolChip name={name} short={short} c={c} />
+            <ToolChip name={name} logo={logo} bg={bg} fill={fill} size={size} />
           </li>
         ))}
       </motion.ul>
