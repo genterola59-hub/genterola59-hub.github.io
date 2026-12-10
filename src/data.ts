@@ -98,10 +98,10 @@ export const PROJECTS: Project[] = [
     id: "email", cat: "GHL", tag: "Email & blog", title: "Email campaigns and blog",
     imgs: ["email", "blogs"],
     desc: "Newsletter campaigns and SEO blog posts managed inside GHL marketing.",
-    metric: "1,316 delivered · 16% open rate · 0 spam complaints", tools: ["GHL Email", "Blogs", "Templates"],
+    metric: "10,316 delivered · 16% open rate · 0 spam complaints", tools: ["GHL Email", "Blogs", "Templates"],
     problem: "The client wanted regular contact with leads and customers without a separate email tool.",
     build: "Campaign templates, list targeting and a publishing calendar for insurance blog articles.",
-    result: "1,316 emails delivered from Sep 1 to Nov 22, with a 16% open rate and zero spam complaints.",
+    result: "10,316 emails delivered across campaigns, with a 16% open rate and zero spam complaints.",
   },
   {
     id: "agency", cat: "GHL", tag: "Agency account", title: "GHL agency sub-account management",

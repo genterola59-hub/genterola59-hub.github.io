@@ -8,7 +8,7 @@ const HEADLINE = ["I", "build", "the", "funnels,", "workflows", "and", "content"
 
 const FLOATS = [
   { icon: Check, tone: "bg-accent", title: "Workflow published", sub: "VIP Lapsed Policyholder Win-Back", pos: "left-[-6%] top-[12%] max-sm:left-2", delay: 0.9 },
-  { icon: MailCheck, tone: "bg-ok", title: "1,316 emails delivered", sub: "0 spam complaints", pos: "right-[-6%] top-[46%] max-sm:right-2", delay: 1.1 },
+  { icon: MailCheck, tone: "bg-ok", title: "10,316 emails delivered", sub: "0 spam complaints", pos: "right-[-6%] top-[46%] max-sm:right-2", delay: 1.1 },
   { icon: Star, tone: "bg-warn", title: "“Looks amazing”", sub: "Efrain Valdez, eBay store owner", pos: "left-[6%] bottom-[-5%]", delay: 1.3 },
 ];
 

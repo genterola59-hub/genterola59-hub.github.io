@@ -317,7 +317,10 @@ export function Contact() {
   );
 }
 
-/** Public total-visits counter from GoatCounter. Stays hidden until a real number arrives. */
+/** Visits recorded before GoatCounter was added (carried over from the earlier hosting). */
+const PREVIOUS_VISITS = 788;
+
+/** Public total-visits counter: earlier visits plus GoatCounter's live total. Stays hidden until a real number arrives. */
 function VisitCounter() {
   const [count, setCount] = useState<string | null>(null);
   useEffect(() => {
@@ -325,7 +328,8 @@ function VisitCounter() {
     fetch("https://isaganig.goatcounter.com/counter/TOTAL.json")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (alive && d && d.count) setCount(String(d.count).trim());
+        const live = d && d.count != null ? parseInt(String(d.count).replace(/[^\d]/g, ""), 10) : NaN;
+        if (alive && Number.isFinite(live)) setCount((PREVIOUS_VISITS + live).toLocaleString("en-US"));
       })
       .catch(() => {});
     return () => {
