@@ -1,0 +1,268 @@
+// In the single-file build, images are embedded and exposed on window.__MEDIA__
+const EMBEDDED = (globalThis as { __MEDIA__?: Record<string, string> }).__MEDIA__;
+export const m = (name: string) => EMBEDDED?.[name] ?? `media/${name}.jpg`;
+
+export type Category = "GHL" | "Automations" | "Marketing" | "Design" | "EA";
+
+export interface LiveSite {
+  client: string;
+  tag: string;
+  url: string;
+  domain: string;
+  img: string;
+  desc: string;
+}
+
+/** Client websites that are live on their own domains. */
+export const LIVE_SITES: LiveSite[] = [
+  {
+    client: "Valley Insurance Professionals",
+    tag: "GoHighLevel website",
+    url: "https://valleyinsurancepros.com/",
+    domain: "valleyinsurancepros.com",
+    img: "site-vip",
+    desc: "Allstate agency site in Phoenix with a built-in quote form, booking calendar, reviews, FAQ and legal pages.",
+  },
+  {
+    client: "Ascend Crew",
+    tag: "Agency landing page",
+    url: "https://getascendcrew.com/",
+    domain: "getascendcrew.com",
+    img: "site-ascend",
+    desc: "Landing page for a virtual-assistant placement agency, walking visitors from the problem to the offer and a free growth call.",
+  },
+  {
+    client: "CWS Strategic Services",
+    tag: "Personal brand website",
+    url: "https://chriswhitecoaching.com/christopher-white-page",
+    domain: "chriswhitecoaching.com",
+    img: "site-cws",
+    desc: "Founder page for Christopher White, a licensed financial professional with 25+ years of experience, built to book consultations.",
+  },
+];
+
+export interface Project {
+  id: string;
+  cat: Category;
+  tag: string;
+  title: string;
+  wide?: boolean;
+  imgs: string[];
+  video?: string;
+  desc: string;
+  metric: string;
+  tools: string[];
+  problem: string;
+  build: string;
+  result: string;
+}
+
+export const PROJECTS: Project[] = [
+  {
+    id: "funnel", cat: "GHL", tag: "GoHighLevel funnel", title: "Phoenix Asset Protection Checklist funnel", wide: true,
+    imgs: ["funnel1", "funnel2", "funnel3"],
+    desc: "A lead-magnet funnel for Valley Insurance Professionals: a free checklist opt-in that captures name, email and phone and drops leads straight into the CRM.",
+    metric: "Live landing page, form and thank-you step", tools: ["GHL Funnels", "Forms", "CRM"],
+    problem: "The agency needed a steady way to collect homeowner leads in Phoenix without cold calling.",
+    build: "Two-step funnel with a checklist offer, trust section with Google rating, a lead form wired to tags and follow-up, and a clean thank-you page.",
+    result: "A ready-to-run lead magnet the team can drive ads and social traffic to.",
+  },
+  {
+    id: "winback", cat: "GHL", tag: "GoHighLevel automation", title: "VIP Lapsed Policyholder Win-Back",
+    imgs: ["winback", "wflist"],
+    desc: "A set of workflows that reaches out to lapsed policyholders, alerts the agent on replies and moves the pipeline automatically.",
+    metric: "655 contacts enrolled · 124 replies routed", tools: ["GHL Workflows", "Pipelines", "SMS & Email"],
+    problem: "Past customers were slipping away with no follow-up after their policy lapsed.",
+    build: "Main win-back sequence, reply notification to the agent, pipeline-lost updates and a suppression workflow so bound customers stop receiving messages.",
+    result: "655 lapsed policyholders enrolled and 124 prospect replies routed to the agent, organised in folders for lead management, follow-ups and reviews.",
+  },
+  {
+    id: "roundrobin", cat: "GHL", tag: "GoHighLevel automation", title: "Auto Insurance Round Robin",
+    imgs: ["roundrobin", "wf10", "wf8"],
+    desc: "Facebook lead form to assigned agent, tag, call connect, notifications and a new opportunity, in one workflow.",
+    metric: "Speed-to-lead with zero manual steps", tools: ["GHL Workflows", "Facebook Lead Ads", "Opportunities"],
+    problem: "Facebook leads sat in the inbox until someone noticed them.",
+    build: "Round-robin assignment, auto-tagging, call connect, in-app, email and internal alerts, opportunity creation, then hand-off into a multi-step follow-up workflow.",
+    result: "Every Facebook lead is assigned and contacted the moment it comes in.",
+  },
+  {
+    id: "website", cat: "GHL", tag: "GoHighLevel website", title: "Valley Insurance website",
+    imgs: ["website"],
+    desc: "An 11-page insurance website built in GHL: home, auto, home, flood, life and business insurance, quote, contact, about and legal pages.",
+    metric: "11 pages with quote and contact forms", tools: ["GHL Websites", "Forms", "SEO"],
+    problem: "The agency needed one site that explains every insurance line and captures quote requests.",
+    build: "Consistent page template per insurance line, Get a Quote form, contact page, about page, privacy policy and terms.",
+    result: "A complete website connected to the same CRM as the funnels and workflows.",
+  },
+  {
+    id: "email", cat: "GHL", tag: "Email & blog", title: "Email campaigns and blog",
+    imgs: ["email", "blogs"],
+    desc: "Newsletter campaigns and SEO blog posts managed inside GHL marketing.",
+    metric: "1,316 delivered · 16% open rate · 0 spam complaints", tools: ["GHL Email", "Blogs", "Templates"],
+    problem: "The client wanted regular contact with leads and customers without a separate email tool.",
+    build: "Campaign templates, list targeting and a publishing calendar for insurance blog articles.",
+    result: "1,316 emails delivered from Sep 1 to Nov 22, with a 16% open rate and zero spam complaints.",
+  },
+  {
+    id: "agency", cat: "GHL", tag: "Agency account", title: "GHL agency sub-account management",
+    imgs: ["agency"],
+    desc: "Day-to-day management of an agency's GoHighLevel sub-accounts for multiple client businesses.",
+    metric: "Multiple client sub-accounts", tools: ["GHL Agency", "Snapshots", "Reporting"],
+    problem: "An agency needed someone to keep client accounts organised and up to date.",
+    build: "Sub-account setup, contacts and appointment tracking, and switching between client locations for builds and updates.",
+    result: "Client accounts kept clean and ready for campaigns.",
+  },
+  {
+    id: "n8nclip", cat: "Automations", tag: "n8n automation", title: "YouTube Shorts clipping engine", wide: true,
+    imgs: ["n8nclip"],
+    desc: "Paste a long YouTube video and this n8n workflow clips it into Shorts, exports them in high resolution, schedules them a day apart and logs everything in Google Sheets.",
+    metric: "Long video → scheduled Shorts, hands-free", tools: ["n8n", "Klap API", "Blotato", "Google Sheets", "YouTube"],
+    problem: "Turning long videos into Shorts by hand took hours every week.",
+    build: "Form trigger, Klap analysis with status polling, high-res clip export, Blotato upload, YouTube scheduling and a Google Sheets log of every link and status.",
+    result: "A repeatable content machine that fills a YouTube Shorts calendar from one link.",
+  },
+  {
+    id: "jobhunter", cat: "Automations", tag: "n8n automation", title: "Job Hunter: alerts and cover letters",
+    imgs: ["n8njob", "n8njob2"],
+    desc: "An hourly n8n workflow that pulls jobs from five boards, matches them to my roles and drafts a cover letter for approval.",
+    metric: "5 job boards checked every hour", tools: ["n8n", "AI", "Gmail"],
+    problem: "Checking job boards manually meant missing new posts.",
+    build: "RemoteOK, Jobstreet, LinkedIn, Indeed and OnlineJobs.ph combined, filtered by role, de-duplicated, capped per run, then an AI-drafted cover letter sent for approval.",
+    result: "Only new, relevant jobs, each with a draft letter ready to send.",
+  },
+  {
+    id: "fbads", cat: "Marketing", tag: "Facebook Ads", title: "Facebook Ads campaigns",
+    imgs: ["fbads"],
+    desc: "Running and monitoring Meta ad campaigns for lead generation, from setup to daily performance checks.",
+    metric: "Multiple live lead campaigns", tools: ["Meta Ads Manager", "Lead forms"],
+    problem: "The client needed consistent lead flow from paid social.",
+    build: "Campaign and ad set setup, creative rotation, and daily checks on spend, reach and cost per result.",
+    result: "Lead ads feeding directly into the GHL round-robin workflow.",
+  },
+  {
+    id: "ga", cat: "Marketing", tag: "Analytics", title: "Google Analytics reporting",
+    imgs: ["ga"],
+    desc: "Tracking website traffic, sources and engagement in GA4 to guide content and ad decisions.",
+    metric: "Traffic by source, city and channel", tools: ["Google Analytics 4"],
+    problem: "The client couldn't see which channels drove website visits.",
+    build: "GA4 reports on users, sessions by source and active users by city, checked against campaigns.",
+    result: "Clear numbers to decide where to post and spend.",
+  },
+  {
+    id: "smm", cat: "Marketing", tag: "Social media management", title: "Content calendar and tracker", wide: true,
+    imgs: ["smmcal", "smmtrack"],
+    desc: "Monthly content planning in Meta Planner, with a tracker for approvals and posting status across AI and UGC content.",
+    metric: "Up to 100 pieces of content scheduled a day", tools: ["Meta Business Suite", "Google Sheets", "Canva"],
+    problem: "Content was being made but nobody knew what was approved or posted.",
+    build: "A shared tracker for drafts, approvals and links, plus a full month scheduled in Meta Planner.",
+    result: "A clear pipeline from idea to published post.",
+  },
+  {
+    id: "aivideo", cat: "Design", tag: "AI video", title: "AI spokesperson video for Valley Insurance",
+    imgs: ["poster"], video: "media/video.mp4",
+    desc: "A vertical AI-generated spokesperson video with burned-in captions for homeowners in Arizona.",
+    metric: "Vertical 9:16 with captions", tools: ["AI video", "CapCut", "Captions"],
+    problem: "The agency wanted video content without filming every week.",
+    build: "AI spokesperson clips edited into a short vertical video with clean captions and a clear hook.",
+    result: "Ready-to-post Reels and Shorts content.",
+  },
+  {
+    id: "webinar", cat: "Design", tag: "Presentation & flyer", title: "The VA Blueprint webinar", wide: true,
+    imgs: ["webinar1", "webinar2", "webinar6", "flyer"],
+    desc: "A full webinar deck and promo flyer for Ascend Crew's \"Get Hired. Get Paid. Get Ahead.\" event.",
+    metric: "22-slide deck plus event flyer", tools: ["Canva", "Brand kit"],
+    problem: "Ascend Crew needed a polished deck and flyer for an online webinar, fast.",
+    build: "Custom illustrated slides, speaker journey section, and a matching registration flyer.",
+    result: "Delivered over a weekend, which the client called out in her feedback.",
+  },
+  {
+    id: "ig", cat: "Design", tag: "Social graphics", title: "Instagram graphics and carousels",
+    imgs: ["ig1", "ig2", "ig3", "carousel", "crm", "contentcreation", "travel"],
+    desc: "Scroll-stopping posts, carousels and brand illustrations for Ascend Crew and other clients.",
+    metric: "Posts, carousels and templates", tools: ["Canva", "Figma"],
+    problem: "Clients needed consistent, on-brand content every week.",
+    build: "Bold quote posts, educational carousels, service illustrations and promo templates.",
+    result: "A library of reusable designs ready for scheduling.",
+  },
+  {
+    id: "ybl", cat: "Design", tag: "Brand layouts", title: "Yellow Bus Line layouts",
+    imgs: ["hiring", "safety", "safety2", "ybcover", "ybpage"],
+    desc: "Hiring posters, safety infographics and Facebook covers for a bus company with 78K followers.",
+    metric: "Print and social layouts", tools: ["Photoshop", "Illustrator", "Canva"],
+    problem: "The company needed clear public notices that matched its brand.",
+    build: "Hiring layouts, earthquake and safety infographics, cover photos and schedule posts.",
+    result: "Materials used on the company's Facebook page and in print.",
+  },
+  {
+    id: "ebay", cat: "Design", tag: "Product mockups", title: "eBay jersey store mockups",
+    imgs: ["shirt1", "shirt2", "ebay", "canvashirts"],
+    desc: "Product mockups and listing images for an eBay store selling World Cup jerseys.",
+    metric: "Dozens of listing images", tools: ["Canva", "Photoshop"],
+    problem: "The store needed consistent, professional listing photos for many designs.",
+    build: "Stadium-themed mockups and a matching set of jersey images for each country.",
+    result: "The owner's verdict: \"This looks amazing.\"",
+  },
+  {
+    id: "ea", cat: "EA", tag: "Executive assistant", title: "Ascend Crew hiring and operations",
+    imgs: ["trello"],
+    desc: "Recruiting, screening and scheduling Virtual Assistant candidates, plus outreach and CRM work for an agency founder.",
+    metric: "100+ outbound emails a day", tools: ["Trello", "Google Calendar", "Gmail", "Apollo"],
+    problem: "The founder needed a steady pipeline of qualified VAs and less admin on her plate.",
+    build: "Hiring board from applied to training, pre-screening calls on the calendar, candidate database updates and daily outreach.",
+    result: "A smooth recruitment pipeline and more time for the founder. Names blurred for privacy.",
+  },
+];
+
+export const CATS: [string, string][] = [
+  ["All", "All work"], ["GHL", "GoHighLevel"], ["Automations", "Automations"],
+  ["Marketing", "Marketing"], ["Design", "Design & video"], ["EA", "Executive assistant"],
+];
+
+export const BRANDS = [
+  "Valley Insurance Professionals", "Ascend Crew", "YVS Global Outsourcing",
+  "Yellow Bus Line", "eBay jersey store", "Real estate teams", "Agency founders",
+];
+
+export const STATS = [
+  { value: 100, prefix: "", suffix: "+", label: "qualified leads a week from social media" },
+  { value: 20, prefix: "+", suffix: "%", label: "client acquisition at YVS Global" },
+  { value: 30, prefix: "+", suffix: "%", label: "engagement from newsletters" },
+  { value: 655, prefix: "", suffix: "", label: "contacts in one GHL win-back workflow" },
+];
+
+export const SERVICES = [
+  { t: "GoHighLevel & automation", d: "Funnels, websites and workflows set up so leads get captured and followed up automatically.", l: ["Funnels, forms and landing pages", "Workflows, pipelines and tags", "Email campaigns and blogs", "n8n automations"] },
+  { t: "Digital marketing & content", d: "Social media that brings in leads, not just likes.", l: ["Content calendars and scheduling", "Graphics, carousels and video edits", "Facebook Ads and GA4 reporting", "Newsletters and DM sales scripts"] },
+  { t: "Executive & operations support", d: "The admin that keeps your day running, handled reliably.", l: ["Calendar and inbox management", "Recruiting and candidate screening", "Lead outreach and follow-ups", "CRM updates and reporting"] },
+];
+
+export const STACK: [string, string[]][] = [
+  ["CRM & funnels", ["GoHighLevel", "HubSpot", "Salesforce", "Zoho CRM"]],
+  ["AI & automation", ["n8n", "ChatGPT", "Claude", "Gemini", "Copilot", "MailMeteor"]],
+  ["Social & content", ["Meta Business Suite", "Hootsuite", "Buffer", "Later", "Sprout Social"]],
+  ["Design & video", ["Canva", "Figma", "Photoshop", "Illustrator", "CapCut"]],
+  ["Productivity", ["Google Workspace", "Microsoft Office", "Notion", "Trello", "Asana", "ClickUp", "Monday.com"]],
+  ["Communication", ["Slack", "Zoom", "Teams", "Google Meet", "WhatsApp", "Calendly"]],
+  ["Web & IT", ["HTML", "CSS", "JavaScript", "PHP", "MySQL"]],
+];
+
+export const JOBS: { when: string; role: string; org: string; points: string[] }[] = [
+  { when: "2025 – 2026", role: "Executive Assistant", org: "Ascend Crew", points: ["Built and optimised GHL sales funnels for lead capture and nurturing", "Sent and managed 100+ outbound emails a day for recruitment and business development", "Created and scheduled up to 100 pieces of content daily", "Recruited and screened VA candidates and coordinated interviews"] },
+  { when: "2024 – 2025", role: "Digital Marketing Specialist", org: "YVS Global Outsourcing", points: ["Social media that brought in 100 high-quality leads a week", "Strategies that raised client acquisition by 20%", "Newsletters that lifted engagement by 30%", "GHL funnels that increased conversions and sign-ups"] },
+  { when: "2022 – 2024", role: "Operations & Multimedia Support", org: "Yellow Bus Co.", points: ["Technical support for office systems and internet", "Photo and video edits for marketing", "Layouts and visual assets for print and social"] },
+  { when: "2021 – 2022", role: "Multimedia Support", org: "Municipal Environment & Natural Resources Office", points: ["Photo and video for environmental campaigns", "Visual materials for public awareness programs"] },
+  { when: "2019 – 2021", role: "Hotel Admin Support", org: "Ritz Hotel at Garden Oases", points: ["Guest records, bookings and data entry", "Front and back office admin support"] },
+];
+
+export const QUOTES = [
+  { q: "He is very responsive and that's very important. He helped me over the weekend with the presentation.", who: "Ascend Crew", role: "Founder, about my work as Executive Assistant" },
+  { q: "This looks amazing. I think all are great. I like all of them!", who: "Efrain Valdez", role: "eBay store owner, about the jersey product mockups" },
+];
+
+export const CONTACT = {
+  email: "isagani.support@gmail.com",
+  phone: "+63 948 654 3948",
+  whatsapp: "https://wa.me/639486543948",
+  canva: "https://portfolio-isaganig.my.canva.site/",
+  location: "South Cotabato, Philippines · remote worldwide",
+};

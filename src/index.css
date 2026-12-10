@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* Design tokens. Dark is the signature look; light mode mirrors it. */
+:root {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-2: #1a1a1f;
+  --line: #26262c;
+  --line-strong: #3a3a42;
+  --ink: #fafafa;
+  --mute: #a1a1aa;
+  --faint: #71717a;
+  --accent: #3b82f6;
+  --accent-ink: #7cb2ff;
+  --accent-soft: rgb(59 130 246 / 0.14);
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --glow-rgb: 96, 165, 250;
+  --shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --surface-2: #f0f0ee;
+    --line: #e2e2df;
+    --line-strong: #cfcfca;
+    --ink: #0b0b0c;
+    --mute: #52525b;
+    --faint: #6b6b74;
+    --accent: #2563eb;
+    --accent-ink: #1d4ed8;
+    --accent-soft: rgb(37 99 235 / 0.1);
+    --ok: #047857;
+    --warn: #b45309;
+    --glow-rgb: 37, 99, 235;
+    --shadow: 0 30px 60px -30px rgb(20 20 30 / 0.28);
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --surface-2: #f0f0ee;
+  --line: #e2e2df;
+  --line-strong: #cfcfca;
+  --ink: #0b0b0c;
+  --mute: #52525b;
+  --faint: #6b6b74;
+  --accent: #2563eb;
+  --accent-ink: #1d4ed8;
+  --accent-soft: rgb(37 99 235 / 0.1);
+  --ok: #047857;
+  --warn: #b45309;
+  --glow-rgb: 37, 99, 235;
+  --shadow: 0 30px 60px -30px rgb(20 20 30 / 0.28);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+/* Minimal page background: a faint dot grid plus two soft accent glows.
+   Fixed to the viewport so it stays calm while content scrolls over it. */
+:root {
+  --dot: rgb(255 255 255 / 0.10);
+  --glow-a: rgb(59 130 246 / 0.16);
+  --glow-b: rgb(124 178 255 / 0.07);
+}
+:root[data-theme="light"] {
+  --dot: rgb(11 11 12 / 0.11);
+  --glow-a: rgb(37 99 235 / 0.09);
+  --glow-b: rgb(37 99 235 / 0.05);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --dot: rgb(11 11 12 / 0.11);
+    --glow-a: rgb(37 99 235 / 0.09);
+    --glow-b: rgb(37 99 235 / 0.05);
+  }
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.6px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 90%);
+}
+body::after {
+  background:
+    radial-gradient(42rem 32rem at 8% -6%, var(--glow-a), transparent 70%),
+    radial-gradient(36rem 30rem at 100% 62%, var(--glow-b), transparent 70%);
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Faint engineering grid behind sections */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+
+/* Italic serif accent words */
+.em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Glow card: border + spotlight follow the cursor via --x / --y (adapted from 21st.dev) */
+.glow {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  isolation: isolate;
+  border-radius: 24px;
+  background: var(--line);
+}
+.glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--x) var(--y), rgb(var(--glow-rgb) / 0.9), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: -1;
+}
+.glow > .glow-face {
+  position: relative;
+  margin: 1px;
+  border-radius: 23px;
+  background: var(--surface);
+  overflow: hidden;
+  height: calc(100% - 2px);
+}
+.glow > .glow-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--x) var(--y), rgb(var(--glow-rgb) / 0.1), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.glow:hover::before,
+.glow:focus-within::before,
+.glow:hover > .glow-face::before,
+.glow:focus-within > .glow-face::before {
+  opacity: 1;
+}
+
+/* Marquee */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+}
+
+/* Dashed animated wires in the workflow diagram */
+@keyframes dash { to { stroke-dashoffset: -24; } }
+.wire { stroke-dasharray: 6 6; animation: dash 1.2s linear infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.blink { animation: blink 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .wire, .blink { animation: none; }
+}
