@@ -95,6 +95,16 @@ function ProjectCard({ p, wide, onOpen }: { p: Project; wide: boolean; onOpen: (
             <span className="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true" />
             {p.metric}
           </p>
+          <ul className="flex flex-wrap gap-1.5 pt-1" aria-label="Tools used">
+            {p.tools.slice(0, 4).map((t) => (
+              <li key={t} className="rounded-md border border-line bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-mute transition-colors group-hover:border-line-strong">
+                {t}
+              </li>
+            ))}
+            {p.tools.length > 4 && (
+              <li className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-faint">+{p.tools.length - 4}</li>
+            )}
+          </ul>
         </div>
       </button>
     </GlowCard>
