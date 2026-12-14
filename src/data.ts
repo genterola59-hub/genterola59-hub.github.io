@@ -2,7 +2,7 @@
 const EMBEDDED = (globalThis as { __MEDIA__?: Record<string, string> }).__MEDIA__;
 export const m = (name: string) => EMBEDDED?.[name] ?? `media/${name}.jpg`;
 
-export type Category = "GHL" | "Automations" | "Marketing" | "Design" | "EA";
+export type Category = "GHL" | "Automations" | "Marketing" | "Reels" | "Design" | "EA";
 
 export interface LiveSite {
   client: string;
@@ -58,6 +58,52 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
+  {
+    id: "sb-brand", cat: "Design", tag: "Personal branding", title: "Sonia Bhushan personal brand", wide: true,
+    imgs: ["sb-brand-1", "sb-brand-2", "sb-brand-3", "sb-brand-4", "sb-brand-5", "sb-brand-6", "sb-brand-7", "sb-brand-8", "sb-brand-9", "sb-brand-10", "sb-brand-11", "sb-brand-12", "sb-brand-13", "sb-brand-14", "sb-brand-15"],
+    desc: "Personal-brand graphics for Sonia Bhushan, Allstate agency owner at Valley Insurance Professionals: intro posts, leadership quotes, CEO and editorial layouts, and lifestyle photo stories.",
+    metric: "15 personal-brand posts and stories",
+    tools: ["Canva", "Brand kit", "Typography", "Photo editing"],
+    problem: "Sonia wanted to be known as a person and a leader, not only as an insurance agency.",
+    build: "A consistent personal look across intro posts, leadership quotes, a 'Meet the CEO' story, magazine-style layouts and photo collages, mixed in with the agency's business content.",
+    result: "A recognizable personal brand that sits beside the VIP business feed.",
+  },
+  {
+    id: "sb-campaign", cat: "Marketing", tag: "Content strategy", title: "VIP weekly content campaigns", imgs: ["sb-campaign-1", "sb-campaign-2", "sb-campaign-3", "sb-campaign-4", "sb-campaign-5", "sb-campaign-6", "sb-campaign-7", "sb-campaign-8", "sb-campaign-9", "sb-campaign-10", "sb-campaign-11", "sb-campaign-12", "sb-campaign-13", "sb-campaign-14", "sb-campaign-15", "sb-campaign-16", "sb-campaign-17"],
+    desc: "Two weeks of planned story content for Valley Insurance Professionals (Nov Week 5 and Dec Week 1): coverage reviews, new-home and umbrella insurance, accident steps and home tips, each ending in a 'Swipe up to book a call'.",
+    metric: "17 stories across two weekly content plans",
+    tools: ["Canva", "Content calendar", "Brand kit", "Copywriting"],
+    problem: "The agency needed steady, on-brand stories every week that turn viewers into booked calls.",
+    build: "Weekly themes planned in advance, one clear topic per story, Arizona-local visuals, VIP colors and a booking call to action on every slide.",
+    result: "Ready-to-post weekly story sets that keep the agency active and point viewers to book a call.",
+  },
+  {
+    id: "sb-engage", cat: "Marketing", tag: "Engagement stories", title: "VIP engagement stories", imgs: ["sb-engage-1", "sb-engage-2", "sb-engage-3", "sb-engage-4", "sb-engage-5", "sb-engage-6", "sb-engage-7", "sb-engage-8"],
+    desc: "Interactive stories that mix business and personal: Tuesday Motivation, Arizona Fact, Wellness Wednesday, This or That, Gratitude Thursday and Arizona Trivia, plus morning swipe-up stories.",
+    metric: "8 interactive stories with polls and questions",
+    tools: ["Canva", "AI images", "Brand kit", "Copywriting"],
+    problem: "Pure sales posts get ignored; the agency wanted followers to reply and engage.",
+    build: "A daily-theme series with polls, trivia and questions set in Arizona scenery, branded with the VIP logo.",
+    result: "Light, local stories that invite replies between the business posts.",
+  },
+  {
+    id: "sb-accident", cat: "Design", tag: "Carousel", title: "What to do after an accident carousel", imgs: ["sb-accident-1", "sb-accident-2", "sb-accident-3", "sb-accident-4", "sb-accident-5", "sb-accident-6", "sb-accident-7"],
+    desc: "A 7-slide save-and-share carousel: 5 quick steps to stay safe and protect your claim after a car accident, ending with the agency's contact slide.",
+    metric: "7-slide educational carousel",
+    tools: ["Canva", "Brand kit", "Copywriting"],
+    problem: "Drivers don't know what to do in the first minutes after an accident.",
+    build: "One step per slide with large numbers, short plain-language instructions and a progress indicator, then a 'Save this. Share it' closing slide.",
+    result: "A useful, shareable post that positions VIP as the first call after an accident.",
+  },
+  {
+    id: "sb-trust", cat: "Design", tag: "Social proof", title: "VIP reviews and trust posts", imgs: ["sb-trust-1", "sb-trust-2", "sb-trust-3", "sb-trust-4", "sb-trust-5", "sb-trust-6"],
+    desc: "Client review cards, an award announcement and protection-themed promo posts for Valley Insurance Professionals.",
+    metric: "6 review, award and promo posts",
+    tools: ["Canva", "Brand kit"],
+    problem: "New prospects needed proof that real clients trust the agency.",
+    build: "Review quote cards from real client feedback, a 'We did it' award post and clean promo designs that link back to the website.",
+    result: "Trust-building posts that support the sales stories.",
+  },
   {
     id: "funnel", cat: "GHL", tag: "GoHighLevel funnel", title: "Phoenix Asset Protection Checklist funnel", wide: true,
     imgs: ["funnel1", "funnel2", "funnel3"],
@@ -158,16 +204,26 @@ export const PROJECTS: Project[] = [
     result: "A clear pipeline from idea to published post.",
   },
   {
-    id: "aivideo", cat: "Design", tag: "AI video", title: "AI spokesperson video for Valley Insurance",
-    imgs: ["poster"], video: "media/video.mp4",
-    desc: "A vertical AI-generated spokesperson video with burned-in captions for homeowners in Arizona.",
-    metric: "Vertical 9:16 with captions", tools: ["Higgsfield", "Claude", "Codex", "ElevenLabs", "AI video", "CapCut", "Captions"],
-    problem: "The agency wanted video content without filming every week.",
-    build: "AI spokesperson clips edited into a short vertical video with clean captions and a clear hook.",
-    result: "Ready-to-post Reels and Shorts content.",
+    id: "reel-carstory", cat: "Reels", tag: "Animated story", title: "Drive with Confidence story", imgs: ["reel-carstory"],
+    video: "videos/reel-carstory.mp4",
+    desc: "A 10-second animated auto-insurance story: the message types on over a top-down car and ends on a free-quote call to action with the agency's number.",
+    metric: "9:16 story · 10 seconds",
+    tools: ["Canva", "Motion graphics", "Brand kit"],
+    problem: "The agency wanted a quick, eye-catching way to push free auto quotes.",
+    build: "Animated text, road graphics and a call button timed to land in 10 seconds.",
+    result: "A short story ad that drives people to call for a free auto quote.",
   },
   {
-    id: "reel-facts", cat: "Design", tag: "Social video reel", title: "VIP Insurance Facts reel",
+    id: "reel-sonia2", cat: "Reels", tag: "Social video reel", title: "VIP Better Price reel",
+    imgs: ["reel-sonia2"], video: "videos/reel-sonia2.mp4",
+    desc: "A 23-second reel where Sonia opens with 'Everyone wants a better price on insurance' and explains how VIP helps Arizona families understand their options.",
+    metric: "9:16 reel · 23 seconds", tools: ["Higgsfield", "Claude", "Codex", "ElevenLabs", "Video editing", "Motion graphics", "Captions"],
+    problem: "Valley Insurance Professionals needed a short introduction reel that answers the price question head-on.",
+    build: "Text hook, animated logo reveal, step cards, word-by-word captions and a website end card over Sonia's delivery.",
+    result: "A ready-to-post intro reel that sends viewers to valleyinsurancepros.com.",
+  },
+  {
+    id: "reel-facts", cat: "Reels", tag: "Social video reel", title: "VIP Insurance Facts reel",
     imgs: ["reel-facts"], video: "videos/reel-facts.mp4",
     desc: "A 37-second vertical reel where Sonia shares a homeowners-insurance fact, with word-by-word captions, an animated notes card and a clear call to action.",
     metric: "9:16 reel · 37 seconds", tools: ["Higgsfield", "Claude", "Codex", "ElevenLabs", "Video editing", "Motion graphics", "Captions"],
@@ -176,7 +232,7 @@ export const PROJECTS: Project[] = [
     result: "A ready-to-post educational reel that points homeowners to valleyinsurancepros.com.",
   },
   {
-    id: "reel-review", cat: "Design", tag: "Social video reel", title: "VIP Coverage Review reel",
+    id: "reel-review", cat: "Reels", tag: "Social video reel", title: "VIP Coverage Review reel",
     imgs: ["reel-review"], video: "videos/reel-review.mp4",
     desc: "A 34-second reel asking homeowners when they last reviewed their coverage, with animated life-vs-coverage and checklist cards.",
     metric: "9:16 reel · 34 seconds", tools: ["Higgsfield", "Claude", "Codex", "ElevenLabs", "Video editing", "Motion graphics", "Captions"],
@@ -185,13 +241,31 @@ export const PROJECTS: Project[] = [
     result: "A scroll-stopping reel that invites past and new clients to book a policy review.",
   },
   {
-    id: "reel-spatial", cat: "Design", tag: "Social video reel", title: "VIP Spatial reel",
+    id: "reel-spatial", cat: "Reels", tag: "Social video reel", title: "VIP Spatial reel",
     imgs: ["reel-spatial"], video: "videos/reel-spatial.mp4",
     desc: "A 20-second walk-through reel in the office that ends in an animated explainer: new home + new car + growing family = new insurance needs.",
     metric: "9:16 reel · 20 seconds", tools: ["Higgsfield", "Claude", "Codex", "ElevenLabs", "Video editing", "Motion graphics", "Captions"],
     problem: "The agency wanted a more cinematic, personal way to introduce Sonia and the team.",
     build: "A moving office shot with clean captions and step cards, finishing in a motion-graphics equation and a logo end card.",
     result: "A polished brand reel that feels personal and ends with a clear follow prompt.",
+  },
+  {
+    id: "reel-ugc", cat: "Reels", tag: "Social video reel", title: "VIP UGC Notes reel",
+    imgs: ["reel-ugc"], video: "videos/reel-ugc.mp4",
+    desc: "A 36-second UGC-style reel: Sonia talks to camera about buying a new home while a phone-notes checklist builds the 3 insurance questions to ask.",
+    metric: "9:16 reel · 36 seconds", tools: ["Higgsfield", "Claude", "Codex", "ElevenLabs", "Video editing", "Motion graphics", "Captions"],
+    problem: "Polished ads get skipped; the agency wanted content that feels like a real person giving advice.",
+    build: "Natural talking-head edit with clean captions, pop-up question chips and an animated Notes-app checklist, ending on the VIP logo.",
+    result: "An authentic, save-worthy reel that gives homebuyers a checklist to bring to their agent.",
+  },
+  {
+    id: "reel-sonia", cat: "Reels", tag: "Social video reel", title: "VIP Options reel",
+    imgs: ["reel-sonia"], video: "videos/reel-sonia.mp4",
+    desc: "A 24-second reel where Sonia explains that insurance isn't really about your car or home, it's about knowing your options before you need them.",
+    metric: "9:16 reel · 24 seconds", tools: ["Higgsfield", "Claude", "Codex", "ElevenLabs", "Video editing", "Motion graphics", "Captions"],
+    problem: "The agency wanted to position VIP as advisors, not just policy sellers.",
+    build: "Kinetic text hook, logo reveal, step cards, a Do/Don't 'Remember' card and word-by-word captions, closing on the website card.",
+    result: "A clear, on-brand advice reel that drives viewers to valleyinsurancepros.com.",
   },
   {
     id: "webinar", cat: "Design", tag: "Presentation & flyer", title: "The VA Blueprint webinar", wide: true,
@@ -242,7 +316,7 @@ export const PROJECTS: Project[] = [
 
 export const CATS: [string, string][] = [
   ["All", "All work"], ["GHL", "GoHighLevel"], ["Automations", "Automations"],
-  ["Marketing", "Marketing"], ["Design", "Design & video"], ["EA", "Executive assistant"],
+  ["Marketing", "Marketing"], ["Reels", "Reels"], ["Design", "Graphic design"], ["EA", "Executive assistant"],
 ];
 
 export const BRANDS = [
@@ -286,6 +360,7 @@ export const QUOTES = [
   { q: "This looks amazing. I think all are great. I like all of them!", who: "Efrain Valdez", role: "eBay store owner, about the jersey product mockups" },
   { q: "eBay work looks great! Kudos to you, Issa.", who: "Melissa", role: "CEO, Ascend Crew, sharing client feedback on the eBay store work" },
 ];
+
 
 export const CONTACT = {
   email: "isagani.support@gmail.com",
