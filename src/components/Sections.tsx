@@ -350,7 +350,7 @@ export function Footer() {
   return (
     <footer className="border-t border-line px-4 py-10 sm:px-6">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-faint">
-        <span>© 2019 Isagani Genterola. All rights reserved.</span>
+        <span>© 2019 Isagani. All rights reserved.</span>
         <VisitCounter />
         <span className="font-mono text-xs">GHL Specialist · Digital Marketing · Executive Assistant</span>
       </div>

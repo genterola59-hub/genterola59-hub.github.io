@@ -66,7 +66,7 @@ export default function Nav() {
               <span className="absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full border-2 border-bg bg-ok" aria-hidden="true" />
             </span>
             <span className="leading-tight">
-              <b className="block text-sm font-semibold">Isagani Genterola</b>
+              <b className="block text-sm font-semibold">Isagani</b>
               <span className="block font-mono text-[11px] text-faint">Available for work</span>
             </span>
           </a>

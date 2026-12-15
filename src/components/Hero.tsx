@@ -162,7 +162,7 @@ export default function Hero() {
           <div className="overflow-hidden rounded-[32px] border border-line bg-surface-2 shadow-[var(--shadow)]">
             <motion.img
               src={m("portrait")}
-              alt="Isagani Genterola"
+              alt="Isagani"
               width={960}
               height={1192}
               style={{ y: imgY, scale: imgScale }}
