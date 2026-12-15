@@ -151,7 +151,7 @@ export default function Projects() {
 }
 
 function ProjectCard({ p, wide, tall, onOpen }: { p: Project; wide: boolean; tall: boolean; onOpen: () => void }) {
-  if (!p.video && (p.cat === "Design" || p.id.startsWith("sb-"))) return <VisualCard p={p} wide={wide} onOpen={onOpen} />;
+  if (!p.video && (p.cat === "Design" || /^(sb|va|ybl|efr)-/.test(p.id))) return <VisualCard p={p} wide={wide} onOpen={onOpen} />;
   return (
     <GlowCard className="h-full">
       <button type="button" onClick={onOpen} className="group flex h-full w-full cursor-pointer flex-col gap-3 p-2.5 text-left" aria-label={`Open project: ${p.title}`}>
