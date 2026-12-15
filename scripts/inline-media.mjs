@@ -13,7 +13,7 @@ html = html.replace(/media\/([\w-]+)\.(jpg|mp4)/g, (_, name, ext) => {
   return `data:${types[ext]};base64,${b64}`;
 });
 // Dynamic references built in code: m("name") -> `media/${name}.jpg`
-const files = fs.readdirSync(path.join(root, "public", "media")).filter((f) => f.endsWith(".jpg") && !/^(sb|va|ybl|efr)-/.test(f)); // sb-* gallery images stay as files in media/ (loaded lazily)
+const files = fs.readdirSync(path.join(root, "public", "media")).filter((f) => f.endsWith(".jpg") && !/^(sb|va|ybl|efr|ea)-/.test(f)); // sb-* gallery images stay as files in media/ (loaded lazily)
 const map = Object.fromEntries(files.map((f) => [f.slice(0, -4), `data:image/jpeg;base64,${fs.readFileSync(path.join(root, "public", "media", f)).toString("base64")}`]));
 html = html.replace("<head>", `<head><script>window.__MEDIA__=${JSON.stringify(map)}</script>`);
 fs.writeFileSync(out, html);
